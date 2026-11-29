@@ -1,0 +1,13 @@
+{
+  "domain": "lampovahti",
+  "name": "LämpöVahti",
+  "codeowners": ["@MikaPetteriLundgren"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/MikaPetteriLundgren/HA-LampoVahti",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MikaPetteriLundgren/HA-LampoVahti/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

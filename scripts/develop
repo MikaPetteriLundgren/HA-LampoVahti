@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run a throwaway Home Assistant from ./config with this integration loaded.
+# Open http://localhost:8123. This is NOT your home instance.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p config/custom_components
+ln -sfn "$PWD/custom_components/lampovahti" config/custom_components/lampovahti
+exec .venv/bin/hass --config "$PWD/config" --debug

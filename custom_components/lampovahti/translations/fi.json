@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Yhdistä LämpöVahtiin",
+        "description": "Luo API-avain LämpöVahti-portaalin Tili-osiossa ja liitä se tähän.",
+        "data": {
+          "api_key": "API-avain"
+        },
+        "data_description": {
+          "api_key": "Avain lähetetään vain LämpöVahdin rajapintaan."
+        }
+      },
+      "location": {
+        "title": "Valitse tuotavat tiedot",
+        "description": "Tällä avaimella käytettävissä olevat kohteet: {locations}.",
+        "data": {
+          "location_id": "Kohde",
+          "backfill_days": "Tuotava historia (päivää)"
+        },
+        "data_description": {
+          "location_id": "Jokainen kohde lisätään erikseen.",
+          "backfill_days": "Kuinka monen päivän aiemmat tuntitiedot lisätään Energia-näkymään. 0 = ei historiaa. Uudet tunnit tuodaan joka tapauksessa heti, kun ne julkaistaan."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Päivitä API-avain",
+        "description": "LämpöVahdin rajapinta ei enää hyväksy kohteen {location} API-avainta. Luo uusi avain LämpöVahti-portaalissa ja liitä se tähän.",
+        "data": {
+          "api_key": "API-avain"
+        }
+      },
+      "reconfigure": {
+        "title": "Vaihda API-avain",
+        "description": "Anna kohteelle {location} uusi API-avain. Avaimella täytyy olla pääsy samaan kohteeseen.",
+        "data": {
+          "api_key": "API-avain"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API-avainta ei hyväksytty.",
+      "cannot_connect": "LämpöVahdin rajapintaan ei saatu yhteyttä. Yritä hetken kuluttua uudelleen.",
+      "no_locations": "Tällä API-avaimella ei ole kohteita.",
+      "location_not_found": "Tällä API-avaimella ei ole pääsyä tähän kohteeseen.",
+      "unknown": "Odottamaton virhe. Katso lisätiedot Home Assistantin lokista."
+    },
+    "abort": {
+      "already_configured": "Tämä kohde on jo lisätty.",
+      "all_configured": "Kaikki tämän API-avaimen kohteet on jo lisätty.",
+      "reauth_successful": "API-avain päivitettiin.",
+      "reconfigure_successful": "API-avain vaihdettiin."
+    }
+  },
+  "entity": {
+    "number": {
+      "heat_price": {
+        "name": "Lämmön hinta"
+      }
+    },
+    "sensor": {
+      "meter_reading": {
+        "name": "Mittarilukema",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      },
+      "last_hour_energy": {
+        "name": "Viimeisen tunnin energia",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      },
+      "flow_temperature": {
+        "name": "Menolämpötila",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      },
+      "return_temperature": {
+        "name": "Paluulämpötila",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      },
+      "temperature_difference": {
+        "name": "Lämpötilaero",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      },
+      "flow_rate": {
+        "name": "Virtaama",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      },
+      "last_reading": {
+        "name": "Viimeisin lukema",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Lukeman aika"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "meter_changed": {
+      "title": "Kohteen {location} lämpömittari vaihtui",
+      "description": "Kohteen {location} lämpömittari näyttää vaihtuneen tai nollautuneen tunnilla, joka alkoi {hour}: sen sarjanumero muuttui tai lukema laski ja pysyi alempana. Integraatio jatkoi itsestään, ja Energia-näkymä jatkuu aiemmasta kokonaismäärästä. Jos lukema laski, vaihtotunnilla ei näy energiaa.\n\nToimenpiteitä ei tarvita. Jos mittaria ei vaihdettu, tarkista lukemat LämpöVahti-portaalista."
+    }
+  }
+}

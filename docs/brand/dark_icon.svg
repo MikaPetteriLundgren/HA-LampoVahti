@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- House outline (rounded corners) -->
+  <path d="M128 24 L232 112 H208 V172 H48 V112 H24 Z" fill="none" stroke="#18BCF2" stroke-width="8" stroke-linejoin="round"/>
+  <!-- House body with flame cut out -->
+  <path d="M128 24 L232 112 H208 V172 H48 V112 H24 Z M128 78 C130 98 152 108 152 134 C152 150 141 160 128 160 C115 160 104 150 104 134 C104 120 112 114 118 104 C120 112 124 116 128 118 C132 106 128 92 128 78 Z" fill="#18BCF2" fill-rule="evenodd"/>
+  <!-- Inner flame -->
+  <path d="M128 124 C128 132 138 136 138 146 C138 152 133 156 128 156 C123 156 118 152 118 146 C118 138 128 134 128 124 Z" fill="#FFB300"/>
+  <!-- Supply pipe (hot) -->
+  <path d="M12 220 H96 V190" fill="none" stroke="#FF5252" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Return pipe (cold) -->
+  <path d="M244 220 H160 V190" fill="none" stroke="#4C8DF6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

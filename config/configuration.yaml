@@ -1,0 +1,17 @@
+# Throwaway Home Assistant for development (scripts/develop). Not your home instance.
+#
+# Only what testing this integration needs: `frontend` brings the web UI, onboarding,
+# Settings → Repairs and diagnostics; `energy` brings the Energy dashboard, history and
+# the recorder. This starts faster than `default_config`.
+#
+# Home Assistant still imports its voice assistant, which needs the packages
+# `pymicro-vad` and `pyspeex-noise`. They are compiled on install, so WSL needs a C
+# compiler once: `sudo apt install build-essential`. Without them the web UI hangs on
+# "loading". Errors about ffmpeg or libturbojpeg at startup are harmless.
+frontend:
+energy:
+
+logger:
+  default: info
+  logs:
+    custom_components.lampovahti: debug

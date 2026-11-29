@@ -1,0 +1,57 @@
+# serializer version: 1
+# name: test_diagnostics
+  dict({
+    'coordinator_data': dict({
+      'backfill_done': True,
+      'cursor': HAFakeDatetime(2026, 11, 23, 11, 0, tzinfo=datetime.timezone.utc),
+      'held_back_from': None,
+      'imported_hours': 178,
+      'last_success': HAFakeDatetime(2026, 11, 23, 11, 0, tzinfo=datetime.timezone.utc),
+      'meter_changes': list([
+      ]),
+      'newest_row': dict({
+        'consumption': 3000,
+        'date': HAFakeDatetime(2026, 11, 23, 9, 0, tzinfo=datetime.timezone.utc),
+        'flow': 0.105,
+        'flow_temperature': 76.28,
+        'location_id': 1001,
+        'modified_at': HAFakeDatetime(2026, 11, 23, 10, 15, 25, 786388, tzinfo=datetime.timezone.utc),
+        'reading_total': 19696000.0,
+        'return_temperature': 24.44,
+        'serial_number': '**REDACTED**',
+        'status': 'read',
+      }),
+      'next_poll': HAFakeDatetime(2026, 11, 23, 11, 17, tzinfo=datetime.timezone.utc),
+      'rejected_rows': dict({
+        'wrong_location': 1,
+      }),
+    }),
+    'entry': dict({
+      'data': dict({
+        'api_key': '**REDACTED**',
+        'backfill_days': 10,
+        'location_id': 1001,
+      }),
+      'title': '**REDACTED**',
+    }),
+    'last_exception': None,
+    'last_update_success': True,
+    'statistic_id': 'lampovahti:heat_energy_1001',
+    'sync_state': dict({
+      'backfill_done': True,
+      'backfill_next': '2026-11-23T12:00:00Z',
+      'backfill_oldest': '2026-11-13T08:00:00Z',
+      'cursor': '2026-11-23T11:00:00Z',
+      'held_back_from': None,
+      'prices': list([
+      ]),
+      'segments': list([
+        dict({
+          'offset_kwh': -19352.0,
+          'serial_number': '**REDACTED**',
+          'start': '2026-11-16T00:00:00Z',
+        }),
+      ]),
+    }),
+  })
+# ---

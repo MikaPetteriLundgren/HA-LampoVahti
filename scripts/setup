@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Create .venv with Python 3.14 and install test dependencies.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if command -v uv >/dev/null 2>&1; then
+  uv venv --python 3.14 .venv
+  VIRTUAL_ENV=.venv uv pip install -r requirements_test.txt
+else
+  python3.14 -m venv .venv
+  .venv/bin/pip install --upgrade pip
+  .venv/bin/pip install -r requirements_test.txt
+fi
+echo "Ready. Run scripts/test."

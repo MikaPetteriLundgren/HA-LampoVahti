@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run the full test suite with the coverage gate from pyproject.toml.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+.venv/bin/pytest --cov --cov-report=term-missing "$@"

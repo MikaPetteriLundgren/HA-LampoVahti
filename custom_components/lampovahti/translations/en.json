@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to LämpöVahti",
+        "description": "Create an API key in the LämpöVahti portal under Account, then paste it here.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key is only sent to the LämpöVahti API."
+        }
+      },
+      "location": {
+        "title": "Choose what to import",
+        "description": "Locations available with this key: {locations}.",
+        "data": {
+          "location_id": "Location",
+          "backfill_days": "History to import (days)"
+        },
+        "data_description": {
+          "location_id": "Each location is added separately.",
+          "backfill_days": "How many days of earlier hourly data to add to the Energy dashboard. Use 0 for none. New hours are imported as soon as they are published either way."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the API key",
+        "description": "The LämpöVahti API no longer accepts the API key for {location}. Create a new key in the LämpöVahti portal and paste it here.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the API key",
+        "description": "Enter a new API key for {location}. It must have access to the same location.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was not accepted.",
+      "cannot_connect": "Could not reach the LämpöVahti API. Try again in a moment.",
+      "no_locations": "This API key has no locations.",
+      "location_not_found": "This API key has no access to this location.",
+      "unknown": "Unexpected error. See the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This location is already set up.",
+      "all_configured": "All locations of this API key are already set up.",
+      "reauth_successful": "The API key was updated.",
+      "reconfigure_successful": "The API key was changed."
+    }
+  },
+  "entity": {
+    "number": {
+      "heat_price": {
+        "name": "Heat price"
+      }
+    },
+    "sensor": {
+      "meter_reading": {
+        "name": "Meter reading",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      },
+      "last_hour_energy": {
+        "name": "Last hour energy",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      },
+      "flow_temperature": {
+        "name": "Supply temperature",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      },
+      "return_temperature": {
+        "name": "Return temperature",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      },
+      "temperature_difference": {
+        "name": "Temperature difference",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      },
+      "flow_rate": {
+        "name": "Flow rate",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      },
+      "last_reading": {
+        "name": "Latest reading",
+        "state_attributes": {
+          "reading_time": {
+            "name": "Reading time"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "meter_changed": {
+      "title": "Heat meter of {location} changed",
+      "description": "The heat meter of {location} seems to have been replaced or reset in the hour starting {hour}: its serial number changed or its reading went down and stayed down. The integration has carried on by itself, and the Energy dashboard continues from the previous total. If the reading went down, the hour of the change shows no energy.\n\nNothing needs to be done. If the meter was not changed, check the readings in the LämpöVahti portal."
+    }
+  }
+}

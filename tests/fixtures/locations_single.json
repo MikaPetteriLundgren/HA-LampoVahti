@@ -1,0 +1,14 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1001,
+      "name": "Kotitalo",
+      "address": "Testikatu 1",
+      "postal_code": "00000",
+      "city": "Testikylä"
+    }
+  ]
+}
