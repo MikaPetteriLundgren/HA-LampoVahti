@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+.env
+tests/fixtures/live/
+config/*
+!config/configuration.yaml
+# Working notes for development with Claude; never published.
+CLAUDE.md
+docs/STATUS.md
