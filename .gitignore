@@ -13,3 +13,4 @@ config/*
 # Working notes for development with Claude; never published.
 CLAUDE.md
 docs/STATUS.md
+.DS_Store
