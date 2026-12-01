@@ -18,8 +18,21 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
+from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotExtension
+from syrupy.assertion import SnapshotAssertion
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture
+def snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
+    """Always use Home Assistant's snapshot extension (files in tests/snapshots/).
+
+    Both syrupy and the Home Assistant test plugin define `snapshot`, and which one
+    wins depends on the order the plugins load, which differs between installs. That
+    once made CI look in the wrong folder. A conftest fixture always wins.
+    """
+    return snapshot.use_extension(HomeAssistantSnapshotExtension)
 
 
 def load_json_fixture(name: str) -> dict[str, Any]:
