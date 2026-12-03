@@ -1,6 +1,7 @@
 {
   "domain": "lampovahti",
   "name": "LämpöVahti",
+  "categories": ["energy.meters_monitoring"],
   "codeowners": ["@MikaPetteriLundgren"],
   "config_flow": true,
   "dependencies": ["recorder"],
